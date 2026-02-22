@@ -9,6 +9,15 @@ const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
 export const Colors = {
+  
+  primary: '#cf6309',
+  background: '#000000',
+  inputBackground: '#121212',
+  textMuted: '#888888',
+  white: '#FFFFFF',
+  border: '#222222',
+  darkSurface: '#1a1a1a',
+
   light: {
     text: '#11181C',
     background: '#fff',

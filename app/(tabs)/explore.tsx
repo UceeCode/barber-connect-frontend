@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
+import { Platform, StyleSheet, Button, Text, View, TouchableOpacity } from 'react-native';
+import { router } from 'expo-router';
 import { Collapsible } from '@/components/ui/collapsible';
 import { ExternalLink } from '@/components/external-link';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
@@ -8,8 +8,17 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Fonts } from '@/constants/theme';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function TabTwoScreen() {
+
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+      await logout();
+      router.replace('/(auth)/login');
+  };
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
@@ -94,6 +103,19 @@ export default function TabTwoScreen() {
           ),
         })}
       </Collapsible>
+      <TouchableOpacity
+        onPress={handleLogout}
+        style={{
+            margin: 16,
+            backgroundColor: '#cf6309',
+            borderRadius: 18,
+            height: 56,
+            alignItems: 'center',
+            justifyContent: 'center',
+        }}
+    >
+        <Text style={{ color: '#fff', fontSize: 16, fontWeight: '700' }}>Logout</Text>
+    </TouchableOpacity>
     </ParallaxScrollView>
   );
 }
